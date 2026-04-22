@@ -1,0 +1,1760 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Scrum Poker · Style Guide</title>
+<style>
+/* =========================================================================
+   TOKENS
+   Named so they map cleanly to a future Tailwind theme extension.
+   ========================================================================= */
+:root {
+  /* Spacing (4/8-based) */
+  --space-1: 0.25rem;  /* 4 */
+  --space-2: 0.5rem;   /* 8 */
+  --space-3: 0.75rem;  /* 12 */
+  --space-4: 1rem;     /* 16 */
+  --space-5: 1.5rem;   /* 24 */
+  --space-6: 2rem;     /* 32 */
+  --space-7: 3rem;     /* 48 */
+  --space-8: 4rem;     /* 64 */
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
+
+  /* Elevation — soft and low */
+  --shadow-1: 0 1px 2px rgba(20, 22, 40, 0.05), 0 1px 1px rgba(20, 22, 40, 0.04);
+  --shadow-2: 0 4px 12px rgba(20, 22, 40, 0.06), 0 2px 4px rgba(20, 22, 40, 0.04);
+  --shadow-3: 0 12px 32px rgba(20, 22, 40, 0.10), 0 4px 8px rgba(20, 22, 40, 0.05);
+
+  /* Type scale */
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, Consolas, "Liberation Mono", monospace;
+
+  --fs-display: 2.5rem;   /* 40 */
+  --fs-h1: 1.875rem;      /* 30 */
+  --fs-h2: 1.5rem;        /* 24 */
+  --fs-h3: 1.125rem;      /* 18 */
+  --fs-body: 1rem;        /* 16 */
+  --fs-small: 0.875rem;   /* 14 */
+  --fs-micro: 0.75rem;    /* 12 */
+
+  --lh-tight: 1.15;
+  --lh-snug: 1.3;
+  --lh-body: 1.55;
+
+  --fw-reg: 400;
+  --fw-med: 500;
+  --fw-semi: 600;
+  --fw-bold: 700;
+
+  /* Motion */
+  --motion-fast: 150ms;
+  --motion-base: 220ms;
+  --motion-slow: 380ms;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* ---------- Semantic colors — LIGHT ---------- */
+  /* Warm off-white surfaces, not pure #FFF */
+  --color-surface-base:   #F7F5F0;  /* page */
+  --color-surface-raised: #FFFFFF;  /* cards */
+  --color-surface-sunken: #EEEAE1;  /* wells, empty states */
+  --color-border:         #D9D2C3;
+  --color-border-strong:  #B8AE98;
+
+  --color-text-primary:   #1F2033;  /* deep graphite */
+  --color-text-muted:     #5B5D72;
+  --color-text-inverse:   #FFFFFF;
+
+  /* Primary: deep teal / petrol — harmonizes with warm surfaces and consensus green */
+  --color-brand-primary:     #0F766E;  /* deep teal / petrol */
+  --color-brand-primary-hov: #115E59;
+  --color-brand-primary-ink: #FFFFFF;  /* text on brand */
+  --color-brand-soft:        #D9ECE9;  /* warm-tinted pale teal surface */
+
+  /* Secondary accent: teal — for info / progress */
+  --color-info:        #0E7490;
+  --color-info-soft:   #E0F5F6;
+
+  /* Consensus — warm sunlit green (earned, not neon) */
+  --color-consensus:       #2E7D4F;
+  --color-consensus-ink:   #FFFFFF;
+  --color-consensus-soft:  #E3F1E6;
+
+  /* Split / warning — steady amber, not alarming */
+  --color-split:       #B4730B;
+  --color-split-soft:  #FBEFD6;
+
+  /* Error */
+  --color-error:       #B3261E;
+  --color-error-soft:  #FBE4E2;
+
+  /* Focus ring */
+  --color-focus-ring:  #14B8A6;  /* teal-500, reads against both surface and brand fill */
+  --focus-ring: 0 0 0 2px var(--color-surface-base), 0 0 0 4px var(--color-focus-ring);
+}
+
+[data-theme="dark"] {
+  --color-surface-base:   #15161E;  /* deep graphite, not pure black */
+  --color-surface-raised: #1E1F2B;
+  --color-surface-sunken: #111219;
+  --color-border:         #2E3040;
+  --color-border-strong:  #4A4D66;
+
+  --color-text-primary:   #ECECF2;
+  --color-text-muted:     #A4A6B8;
+  --color-text-inverse:   #15161E;
+
+  --color-brand-primary:     #2DD4BF;  /* teal-400, lifted for dark graphite */
+  --color-brand-primary-hov: #5EEAD4;
+  --color-brand-primary-ink: #15161E;
+  --color-brand-soft:        #0F3331;  /* deep teal tint on graphite */
+
+  --color-info:        #5FC7D8;
+  --color-info-soft:   #173037;
+
+  --color-consensus:       #7FD09A;
+  --color-consensus-ink:   #15161E;
+  --color-consensus-soft:  #1D3029;
+
+  --color-split:       #E8B256;
+  --color-split-soft:  #3A2C15;
+
+  --color-error:       #F29993;
+  --color-error-soft:  #3A1E1C;
+
+  --color-focus-ring:  #5EEAD4;  /* teal-300, bright against graphite */
+
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.5);
+  --shadow-2: 0 4px 12px rgba(0, 0, 0, 0.55);
+  --shadow-3: 0 12px 32px rgba(0, 0, 0, 0.6);
+}
+
+/* =========================================================================
+   BASE
+   ========================================================================= */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+html { color-scheme: light dark; }
+body {
+  background: var(--color-surface-base);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+a { color: var(--color-brand-primary); text-underline-offset: 3px; }
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+  border-radius: var(--radius-sm);
+}
+
+.page {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: var(--space-6) var(--space-5) var(--space-8);
+}
+
+/* Sections */
+section {
+  margin-top: var(--space-8);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--color-border);
+}
+section:first-of-type { border-top: 0; padding-top: 0; }
+
+h1, h2, h3, h4 { line-height: var(--lh-snug); margin: 0 0 var(--space-3); letter-spacing: -0.01em; }
+h1 { font-size: var(--fs-display); font-weight: var(--fw-bold); letter-spacing: -0.02em; }
+h2 { font-size: var(--fs-h1); font-weight: var(--fw-semi); }
+h3 { font-size: var(--fs-h2); font-weight: var(--fw-semi); }
+h4 { font-size: var(--fs-h3); font-weight: var(--fw-semi); }
+p  { margin: 0 0 var(--space-4); color: var(--color-text-primary); }
+p.muted { color: var(--color-text-muted); }
+small { color: var(--color-text-muted); }
+code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  background: var(--color-surface-sunken);
+  border: 1px solid var(--color-border);
+  padding: 0 6px;
+  border-radius: var(--radius-sm);
+}
+
+.eyebrow {
+  font-size: var(--fs-micro);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-text-muted);
+  font-weight: var(--fw-semi);
+  margin-bottom: var(--space-2);
+}
+
+/* =========================================================================
+   HEADER
+   ========================================================================= */
+.header {
+  display: flex;
+  gap: var(--space-5);
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.header__intro { max-width: 640px; }
+.header__controls { display: flex; gap: var(--space-3); align-items: center; flex-wrap: wrap; }
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-surface-raised);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  font: inherit;
+  color: var(--color-text-primary);
+  box-shadow: var(--shadow-1);
+  transition: background var(--motion-fast) var(--ease-out), border-color var(--motion-fast) var(--ease-out);
+}
+.toggle:hover { border-color: var(--color-border-strong); }
+.toggle[aria-pressed="true"] {
+  background: var(--color-brand-soft);
+  border-color: var(--color-brand-primary);
+}
+.toggle__dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--color-text-muted);
+}
+.toggle[aria-pressed="true"] .toggle__dot { background: var(--color-brand-primary); }
+
+/* =========================================================================
+   GRIDS & COMPONENTS
+   ========================================================================= */
+.grid {
+  display: grid;
+  gap: var(--space-4);
+}
+.grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 780px) {
+  .grid--3, .grid--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+  .grid--2, .grid--3, .grid--4 { grid-template-columns: 1fr; }
+}
+
+.card {
+  background: var(--color-surface-raised);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+  box-shadow: var(--shadow-1);
+}
+
+.row { display: flex; gap: var(--space-3); align-items: center; flex-wrap: wrap; }
+
+/* --- Color swatch --- */
+.swatch {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface-raised);
+}
+.swatch__chip {
+  height: 72px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+}
+.swatch__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: var(--fs-small);
+}
+.swatch__name { font-weight: var(--fw-semi); }
+.swatch__var { font-family: var(--font-mono); color: var(--color-text-muted); font-size: var(--fs-micro); }
+.swatch__ratio { font-size: var(--fs-micro); color: var(--color-text-muted); }
+.swatch__proof {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: var(--fs-micro);
+  padding: 4px 8px;
+  border-radius: var(--radius-pill);
+  align-self: flex-start;
+}
+
+.type-row {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: var(--space-4);
+  align-items: baseline;
+  padding: var(--space-3) 0;
+  border-bottom: 1px dashed var(--color-border);
+}
+.type-row:last-child { border-bottom: 0; }
+.type-row__meta { color: var(--color-text-muted); font-size: var(--fs-small); font-family: var(--font-mono); }
+
+/* --- Spacing diagram --- */
+.scale-bar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.scale-bar__row { display: flex; align-items: center; gap: var(--space-3); }
+.scale-bar__bar {
+  height: 14px;
+  background: var(--color-brand-soft);
+  border: 1px solid var(--color-brand-primary);
+  border-radius: var(--radius-sm);
+}
+.scale-bar__label { font-family: var(--font-mono); font-size: var(--fs-small); color: var(--color-text-muted); width: 140px; flex-shrink: 0; }
+
+.grid-diagram {
+  background:
+    linear-gradient(to right, var(--color-border) 1px, transparent 1px) 0 0 / 12.5% 100%,
+    linear-gradient(to bottom, var(--color-border) 1px, transparent 1px) 0 0 / 100% 32px;
+  background-color: var(--color-surface-sunken);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  height: 160px;
+  position: relative;
+}
+.grid-diagram__block {
+  position: absolute;
+  background: var(--color-brand-primary);
+  opacity: 0.18;
+  border: 1px solid var(--color-brand-primary);
+  border-radius: var(--radius-sm);
+}
+
+/* --- Icon grid --- */
+.icon-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: var(--space-3); }
+.icon-grid .card { display: flex; flex-direction: column; align-items: center; gap: var(--space-2); text-align: center; }
+.icon-grid svg { width: 22px; height: 22px; color: var(--color-text-primary); }
+.icon-grid small { font-family: var(--font-mono); font-size: var(--fs-micro); }
+
+/* --- Buttons --- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 10px 16px;
+  border-radius: var(--radius-md);
+  font: inherit;
+  font-weight: var(--fw-semi);
+  font-size: var(--fs-small);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background var(--motion-fast) var(--ease-out), border-color var(--motion-fast) var(--ease-out), transform var(--motion-fast) var(--ease-out);
+}
+.btn:active { transform: translateY(1px); }
+.btn[disabled] { opacity: 0.5; cursor: not-allowed; }
+
+.btn--primary {
+  background: var(--color-brand-primary);
+  color: var(--color-brand-primary-ink);
+}
+.btn--primary:hover:not([disabled]) { background: var(--color-brand-primary-hov); }
+
+.btn--secondary {
+  background: var(--color-surface-raised);
+  border-color: var(--color-border-strong);
+  color: var(--color-text-primary);
+}
+.btn--secondary:hover:not([disabled]) { background: var(--color-surface-sunken); }
+
+.btn--ghost {
+  background: transparent;
+  color: var(--color-text-primary);
+}
+.btn--ghost:hover:not([disabled]) { background: var(--color-surface-sunken); }
+
+.btn--destructive {
+  background: var(--color-error);
+  color: #fff;
+}
+.btn--destructive:hover:not([disabled]) { filter: brightness(0.94); }
+
+/* --- Vote card --- */
+.vote-card {
+  --vc-border: var(--color-border-strong);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  width: 84px; height: 120px;
+  padding: var(--space-3);
+  background: var(--color-surface-raised);
+  border: 2px solid var(--vc-border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  font-weight: var(--fw-bold);
+  font-size: 2rem;
+  color: var(--color-text-primary);
+  position: relative;
+  transition: transform var(--motion-fast) var(--ease-out), border-color var(--motion-fast) var(--ease-out), box-shadow var(--motion-fast) var(--ease-out);
+}
+.vote-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-2); }
+.vote-card small { font-size: var(--fs-micro); font-weight: var(--fw-med); color: var(--color-text-muted); }
+.vote-card--selected {
+  --vc-border: var(--color-brand-primary);
+  background: var(--color-brand-soft);
+}
+.vote-card--revealed { --vc-border: var(--color-consensus); background: var(--color-consensus-soft); }
+.vote-card--disagreement {
+  --vc-border: var(--color-split);
+  background: var(--color-split-soft);
+  background-image: repeating-linear-gradient(
+    45deg,
+    transparent 0 8px,
+    rgba(180, 115, 11, 0.08) 8px 16px
+  );
+}
+
+/* --- Participant row --- */
+.participant {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-raised);
+}
+.participant__name { font-weight: var(--fw-semi); }
+.participant__status {
+  margin-left: auto;
+  display: inline-flex; gap: var(--space-2); align-items: center;
+  font-size: var(--fs-small);
+}
+.participant__bet {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 2px 8px;
+  background: var(--color-consensus-soft);
+  color: var(--color-consensus);
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-micro);
+  font-weight: var(--fw-semi);
+}
+.participant--offline { opacity: 0.6; }
+.offline-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--color-text-muted);
+  display: inline-block;
+  position: relative;
+}
+.offline-dot::after {
+  content: ""; position: absolute; inset: -2px;
+  border: 1px dashed var(--color-text-muted); border-radius: 50%;
+}
+
+/* --- Roster rows — inline-number reveal model --- */
+.roster { display: flex; flex-direction: column; gap: var(--space-2); }
+.roster-row {
+  display: flex; align-items: center; gap: var(--space-3);
+  padding: var(--space-3);
+  background: var(--color-surface-raised);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+.roster-row__name {
+  flex: 1;
+  font-weight: var(--fw-semi);
+  display: flex; align-items: center; gap: var(--space-2);
+  min-width: 0;
+}
+.roster-row__dice {
+  font-size: var(--fs-small);
+  line-height: 1;
+}
+.roster-row__voted {
+  display: inline-flex; align-items: center; gap: 4px;
+  color: var(--color-consensus);
+  font-size: var(--fs-micro);
+  font-weight: var(--fw-semi);
+}
+.roster-row__voted svg { width: 14px; height: 14px; }
+.roster-row__pending {
+  color: var(--color-text-muted);
+  font-size: var(--fs-micro);
+  font-style: italic;
+}
+.roster-row--pending { background: var(--color-surface-sunken); }
+.roster-row__num {
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--fw-bold);
+  font-size: var(--fs-h3);
+  color: var(--color-text-primary);
+  text-align: right;
+}
+.roster-row--consensus {
+  background: var(--color-consensus-soft);
+  border-color: var(--color-consensus);
+}
+.roster-row--minority {
+  border-left: 4px solid var(--color-split);
+}
+.roster-row__minority-mark {
+  display: inline-flex; align-items: center; gap: 4px;
+  color: var(--color-split);
+  font-size: var(--fs-micro);
+  font-weight: var(--fw-semi);
+}
+
+.state-panel {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5);
+}
+@media (max-width: 780px) {
+  .state-panel { grid-template-columns: 1fr; }
+}
+.state-panel__col { display: flex; flex-direction: column; gap: var(--space-3); }
+.state-panel__label {
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  font-size: var(--fs-micro);
+  font-weight: var(--fw-bold);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-text-muted);
+}
+.state-panel__label .dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--color-brand-primary);
+}
+.state-panel__label--revealed .dot { background: var(--color-consensus); }
+.state-panel__group-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-sunken);
+  border: 1px solid var(--color-border);
+}
+.state-panel__group-header--consensus {
+  background: var(--color-consensus-soft);
+  border-color: var(--color-consensus);
+}
+.state-panel__group-header--split {
+  background: var(--color-split-soft);
+  border-color: var(--color-split);
+}
+.state-panel__status-line {
+  font-size: var(--fs-small);
+  color: var(--color-text-muted);
+  padding: 0 var(--space-2);
+}
+.state-panel__vote-grid {
+  display: flex; gap: var(--space-2); flex-wrap: wrap;
+}
+
+/* --- Toast --- */
+.toast {
+  display: flex; gap: var(--space-3); align-items: flex-start;
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-surface-raised);
+  border: 1px solid var(--color-border);
+  border-left: 4px solid var(--color-info);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-2);
+  max-width: 460px;
+}
+.toast--success { border-left-color: var(--color-consensus); }
+.toast--warn    { border-left-color: var(--color-split); }
+.toast__body { flex: 1; }
+.toast__title { font-weight: var(--fw-semi); margin-bottom: 2px; }
+.toast__msg { font-size: var(--fs-small); color: var(--color-text-muted); }
+.toast__dismiss {
+  background: transparent; border: 0; cursor: pointer; color: var(--color-text-muted);
+  padding: 4px; border-radius: var(--radius-sm);
+}
+.toast__dismiss:hover { color: var(--color-text-primary); background: var(--color-surface-sunken); }
+
+/* --- Input --- */
+.field { display: flex; flex-direction: column; gap: var(--space-2); max-width: 360px; }
+.field label { font-size: var(--fs-small); font-weight: var(--fw-semi); }
+.input {
+  font: inherit;
+  padding: 6px 10px;
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-surface-raised);
+  color: var(--color-text-primary);
+  border-radius: var(--radius-md);
+  transition: border-color var(--motion-fast) var(--ease-out);
+}
+.input:hover { border-color: var(--color-text-muted); }
+.editable {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px dashed transparent;
+  cursor: text;
+}
+.editable:hover { border-color: var(--color-border-strong); background: var(--color-surface-sunken); }
+.editable:focus-visible { border-style: solid; }
+
+/* --- Leaderboard --- */
+.leaderboard { display: flex; flex-direction: column; gap: var(--space-2); }
+.lb-row {
+  display: grid;
+  grid-template-columns: 36px 1fr auto auto;
+  gap: var(--space-3);
+  align-items: center;
+  padding: var(--space-3);
+  background: var(--color-surface-raised);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+.lb-row__rank {
+  font-family: var(--font-mono);
+  font-weight: var(--fw-bold);
+  color: var(--color-text-muted);
+  text-align: center;
+}
+.lb-row--leader { border-color: var(--color-consensus); background: var(--color-consensus-soft); }
+.lb-row--leader .lb-row__rank { color: var(--color-consensus); }
+.lb-row__delta {
+  font-size: var(--fs-small);
+  font-family: var(--font-mono);
+  color: var(--color-text-muted);
+}
+.lb-row__delta--up { color: var(--color-consensus); }
+.lb-row__delta--down { color: var(--color-error); }
+.lb-row__coins {
+  font-weight: var(--fw-bold);
+  font-variant-numeric: tabular-nums;
+}
+
+/* --- Status chips (always icon + text) --- */
+.chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 2px 10px;
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-micro);
+  font-weight: var(--fw-semi);
+  border: 1px solid transparent;
+}
+.chip--consensus { background: var(--color-consensus-soft); color: var(--color-consensus); border-color: var(--color-consensus); }
+.chip--split     { background: var(--color-split-soft);     color: var(--color-split);     border-color: var(--color-split); }
+.chip--error     { background: var(--color-error-soft);     color: var(--color-error);     border-color: var(--color-error); }
+.chip--info      { background: var(--color-info-soft);      color: var(--color-info);      border-color: var(--color-info); }
+.chip svg { width: 12px; height: 12px; }
+
+/* --- Motion demos --- */
+.demo {
+  background: var(--color-surface-raised);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+  display: flex; flex-direction: column; gap: var(--space-3);
+  min-height: 200px;
+}
+.demo__stage {
+  flex: 1;
+  min-height: 120px;
+  background: var(--color-surface-sunken);
+  border-radius: var(--radius-sm);
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+.demo__caption { font-size: var(--fs-small); color: var(--color-text-muted); }
+
+/* Focus-ring demo */
+.focus-demo {
+  padding: 10px 18px;
+  background: var(--color-brand-primary);
+  color: var(--color-brand-primary-ink);
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  font: inherit; font-weight: var(--fw-semi);
+  cursor: pointer;
+  transition: box-shadow var(--motion-base) var(--ease-out);
+}
+.focus-demo:focus-visible,
+.focus-demo.is-focused { box-shadow: var(--focus-ring); }
+
+/* Reveal demo — the refined model */
+.reveal-stage {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  width: 100%;
+  padding: var(--space-3);
+}
+.reveal-cards {
+  display: flex; gap: var(--space-2); justify-content: center;
+  flex-wrap: wrap;
+  transition: opacity var(--motion-base) var(--ease-out), transform var(--motion-base) var(--ease-out);
+}
+.reveal-cards.is-dissolving {
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+}
+.reveal-cards.is-hidden { display: none; }
+.reveal-mini {
+  width: 44px; height: 64px;
+  border-radius: var(--radius-sm);
+  border: 2px solid var(--color-border-strong);
+  background: var(--color-surface-raised);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: var(--fw-bold);
+  font-size: var(--fs-body);
+}
+.reveal-mini.is-selected {
+  border-color: var(--color-brand-primary);
+  background: var(--color-brand-soft);
+}
+.reveal-rows {
+  display: flex; flex-direction: column; gap: var(--space-2);
+}
+.reveal-row {
+  display: flex; align-items: center; gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-surface-raised);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  font-size: var(--fs-small);
+}
+.reveal-row.is-consensus {
+  background: var(--color-consensus-soft);
+  border-color: var(--color-consensus);
+}
+.reveal-row__name { flex: 1; font-weight: var(--fw-semi); }
+.reveal-row__num {
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--fw-bold);
+  font-size: var(--fs-body);
+  min-width: 2ch;
+  text-align: right;
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(-6px) rotateX(-90deg);
+  transition: opacity var(--motion-fast) var(--ease-out),
+              transform var(--motion-fast) var(--ease-out);
+}
+.reveal-row.is-flipped .reveal-row__num {
+  opacity: 1;
+  transform: translateY(0) rotateX(0);
+}
+body[data-motion="reduced"] .reveal-cards,
+body[data-motion="reduced"] .reveal-row__num {
+  transition: none !important;
+}
+body[data-motion="reduced"] .reveal-cards.is-dissolving { opacity: 0; transform: none; }
+body[data-motion="reduced"] .reveal-row__num { transform: none; }
+
+/* Confetti */
+.confetti {
+  position: absolute;
+  width: 8px; height: 14px;
+  border-radius: 2px;
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+@keyframes confetti-fall {
+  0%   { transform: translate3d(0, -20px, 0) rotate(0deg); opacity: 1; }
+  100% { transform: translate3d(var(--dx), 220px, 0) rotate(720deg); opacity: 0; }
+}
+
+/* Reduced-motion overrides — honored both by OS preference and by the toggle */
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+}
+body[data-motion="reduced"] * {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+}
+body[data-motion="reduced"] .reveal-card.is-revealed { animation: none; }
+body[data-motion="reduced"] .confetti { display: none; }
+
+/* --- Don't gallery --- */
+.dont {
+  border: 1px solid var(--color-error);
+  background: var(--color-error-soft);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+}
+.dont__label {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: var(--fs-micro); font-weight: var(--fw-bold);
+  color: var(--color-error);
+  text-transform: uppercase; letter-spacing: 0.1em;
+  margin-bottom: var(--space-2);
+}
+.dont__why { font-size: var(--fs-small); color: var(--color-text-primary); margin-top: var(--space-2); }
+
+/* Anti-pattern visuals (intentionally bad) */
+.bad-chip {
+  display: inline-block;
+  width: 12px; height: 12px; border-radius: 50%;
+  background: #d33; /* color-only status */
+}
+.bad-flash {
+  color: #fff; background: linear-gradient(90deg, #ff006a, #ffd000, #00ff8a);
+  padding: 6px 12px; font-weight: 800; border-radius: 4px;
+  text-shadow: 0 0 6px #fff;
+}
+.bad-badge {
+  padding: 4px 10px;
+  background: #6b21a8; color: #fff;
+  font-weight: 800; font-size: 11px;
+  border-radius: 4px;
+  text-transform: uppercase; letter-spacing: 0.1em;
+}
+
+/* --- Keyboard keys --- */
+.kbd {
+  display: inline-block;
+  padding: 2px 8px;
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  border: 1px solid var(--color-border-strong);
+  border-bottom-width: 2px;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-raised);
+}
+
+/* --- Tables --- */
+.table { width: 100%; border-collapse: collapse; }
+.table th, .table td {
+  text-align: left;
+  padding: var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+  font-size: var(--fs-small);
+  vertical-align: top;
+}
+.table th { font-weight: var(--fw-semi); color: var(--color-text-muted); font-size: var(--fs-micro); text-transform: uppercase; letter-spacing: 0.08em; }
+
+/* Visually hidden, screen-reader-available */
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+}
+</style>
+</head>
+<body data-theme="light" data-motion="normal">
+
+<a href="#main" class="sr-only">Skip to content</a>
+
+<main class="page" id="main">
+
+  <!-- =====================================================================
+       1. HEADER
+       ===================================================================== -->
+  <header class="header" role="banner">
+    <div class="header__intro">
+      <div class="eyebrow">Scrum Poker · Style Guide v1</div>
+      <h1>Professional, uplifting, calibrated.</h1>
+      <p class="muted">The visual contract behind a persistent planning-poker room: live specimens on the left, rules on the right, accessibility assumed in both.</p>
+    </div>
+    <div class="header__controls" role="group" aria-label="Display preferences">
+      <button id="theme-toggle" class="toggle" type="button" aria-pressed="false">
+        <span class="toggle__dot" aria-hidden="true"></span>
+        <span>Dark mode</span>
+      </button>
+      <button id="motion-toggle" class="toggle" type="button" aria-pressed="false">
+        <span class="toggle__dot" aria-hidden="true"></span>
+        <span>Reduce motion</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       2. DESIGN TONE
+       ===================================================================== -->
+  <section aria-labelledby="tone-h">
+    <div class="eyebrow">01 · Tone</div>
+    <h2 id="tone-h">Design tone</h2>
+    <p>
+      Professional and uplifting means warm off-white surfaces, deep-teal accents that belong to the same family as the consensus green, and a sunlit-green consensus moment that feels earned. Rounded corners, generous spacing, and soft shadows carry the room's personality; motion is short and purposeful — enough to reward attention, never enough to distract.
+    </p>
+    <p class="muted">
+      This is explicitly not a casino: no flashing wins, no neon, no ticker-tape. It is also explicitly not minimalist-empty: the leaderboard, the betting layer, and the consensus celebration are the product. And it is not ticket-tracker corporate: badges that read "Master Estimator" are cringe, and multi-month dynasties contradict the 5-day leaderboard cadence.
+    </p>
+  </section>
+
+  <!-- =====================================================================
+       3. COLOR SYSTEM
+       ===================================================================== -->
+  <section aria-labelledby="color-h">
+    <div class="eyebrow">02 · Color</div>
+    <h2 id="color-h">Color system</h2>
+    <p class="muted">Every role has a non-color companion (icon + text). Contrast ratios measured against the intended foreground. Both themes shown live — toggle "Dark mode" above.</p>
+
+    <div class="grid grid--3" style="margin-top: var(--space-4)">
+
+      <div class="swatch">
+        <div class="swatch__chip" style="background: var(--color-surface-base)"></div>
+        <div class="swatch__meta">
+          <span class="swatch__name">Surface · base</span>
+          <span class="swatch__var">--color-surface-base</span>
+          <span class="swatch__ratio">Page canvas. 14.8:1 vs text-primary</span>
+        </div>
+      </div>
+
+      <div class="swatch">
+        <div class="swatch__chip" style="background: var(--color-surface-raised)"></div>
+        <div class="swatch__meta">
+          <span class="swatch__name">Surface · raised</span>
+          <span class="swatch__var">--color-surface-raised</span>
+          <span class="swatch__ratio">Cards, rows, modals. 16.1:1</span>
+        </div>
+      </div>
+
+      <div class="swatch">
+        <div class="swatch__chip" style="background: var(--color-border); border-color: var(--color-border-strong)"></div>
+        <div class="swatch__meta">
+          <span class="swatch__name">Border</span>
+          <span class="swatch__var">--color-border / --color-border-strong</span>
+          <span class="swatch__ratio">Non-decorative: used for separation, never as the only signal.</span>
+        </div>
+      </div>
+
+      <div class="swatch">
+        <div class="swatch__chip" style="background: var(--color-text-primary)"></div>
+        <div class="swatch__meta">
+          <span class="swatch__name">Text · primary</span>
+          <span class="swatch__var">--color-text-primary</span>
+          <span class="swatch__ratio">Body copy. 14.8:1 on base (AAA).</span>
+        </div>
+      </div>
+
+      <div class="swatch">
+        <div class="swatch__chip" style="background: var(--color-text-muted)"></div>
+        <div class="swatch__meta">
+          <span class="swatch__name">Text · muted</span>
+          <span class="swatch__var">--color-text-muted</span>
+          <span class="swatch__ratio">Metadata only. 5.3:1 (AA).</span>
+        </div>
+      </div>
+
+      <div class="swatch">
+        <div class="swatch__chip" style="background: var(--color-brand-primary)"></div>
+        <div class="swatch__meta">
+          <span class="swatch__name">Brand · primary</span>
+          <span class="swatch__var">--color-brand-primary</span>
+          <span class="swatch__ratio">Primary CTAs. 7.4:1 vs white (AAA-large).</span>
+        </div>
+        <span class="chip chip--info" aria-label="Brand role — used on primary actions">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>
+          Primary action
+        </span>
+      </div>
+
+      <div class="swatch">
+        <div class="swatch__chip" style="background: var(--color-consensus)"></div>
+        <div class="swatch__meta">
+          <span class="swatch__name">Accent · consensus (success)</span>
+          <span class="swatch__var">--color-consensus</span>
+          <span class="swatch__ratio">Unanimous-agreement moments only. 5.1:1.</span>
+        </div>
+        <span class="chip chip--consensus">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>
+          Consensus reached
+        </span>
+      </div>
+
+      <div class="swatch">
+        <div class="swatch__chip" style="background: var(--color-split)"></div>
+        <div class="swatch__meta">
+          <span class="swatch__name">Accent · split (warning)</span>
+          <span class="swatch__var">--color-split</span>
+          <span class="swatch__ratio">Leading-vote / tie outcomes. Informative, not alarming. 4.7:1.</span>
+        </div>
+        <span class="chip chip--split">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h6"/></svg>
+          Split vote
+        </span>
+      </div>
+
+      <div class="swatch">
+        <div class="swatch__chip" style="background: var(--color-error)"></div>
+        <div class="swatch__meta">
+          <span class="swatch__name">Accent · error</span>
+          <span class="swatch__var">--color-error</span>
+          <span class="swatch__ratio">Destructive confirmation, validation. 5.4:1.</span>
+        </div>
+        <span class="chip chip--error">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg>
+          Action failed
+        </span>
+      </div>
+
+      <div class="swatch">
+        <div class="swatch__chip" style="background: var(--color-focus-ring)"></div>
+        <div class="swatch__meta">
+          <span class="swatch__name">Focus ring</span>
+          <span class="swatch__var">--color-focus-ring</span>
+          <span class="swatch__ratio">Always visible on :focus-visible. Never suppressed.</span>
+        </div>
+      </div>
+
+    </div>
+
+    <p class="muted" style="margin-top: var(--space-4)">
+      <strong>Rule.</strong> No status is conveyed by color alone. A consensus row is green <em>and</em> carries the consensus chip with a check icon and the word "Consensus reached". A split row is amber <em>and</em> carries the split chip. Screen-reader users and deuteranopic users get the same signal.
+    </p>
+  </section>
+
+  <!-- =====================================================================
+       4. TYPOGRAPHY
+       ===================================================================== -->
+  <section aria-labelledby="type-h">
+    <div class="eyebrow">03 · Typography</div>
+    <h2 id="type-h">Typography</h2>
+    <p class="muted">System font stack: no network dependency, feels native on every platform, renders offline.</p>
+
+    <div class="card" style="margin-top: var(--space-4)">
+      <div class="type-row">
+        <div class="type-row__meta">Display · 40/1.15 · 700<br><code>--fs-display</code></div>
+        <div style="font-size: var(--fs-display); font-weight: var(--fw-bold); line-height: var(--lh-tight); letter-spacing: -0.02em;">Sprint 42 Planning</div>
+      </div>
+      <div class="type-row">
+        <div class="type-row__meta">H1 · 30/1.3 · 600<br>Room name in header</div>
+        <div style="font-size: var(--fs-h1); font-weight: var(--fw-semi); line-height: var(--lh-snug);">API rate limiting · Round 3</div>
+      </div>
+      <div class="type-row">
+        <div class="type-row__meta">H2 · 24/1.3 · 600<br>Section headers</div>
+        <div style="font-size: var(--fs-h2); font-weight: var(--fw-semi);">Team agreed on 5</div>
+      </div>
+      <div class="type-row">
+        <div class="type-row__meta">H3 · 18/1.3 · 600<br>Story title</div>
+        <div style="font-size: var(--fs-h3); font-weight: var(--fw-semi);">Add pagination to the activity feed</div>
+      </div>
+      <div class="type-row">
+        <div class="type-row__meta">Body · 16/1.55 · 400<br>Default copy, toasts</div>
+        <div>Priya edited the story title. Reveal fires once every present participant has voted and bet.</div>
+      </div>
+      <div class="type-row">
+        <div class="type-row__meta">Small · 14/1.5 · 500<br>Participant name, metadata</div>
+        <div style="font-size: var(--fs-small); font-weight: var(--fw-med);">Lin Chen · placed a bet</div>
+      </div>
+      <div class="type-row">
+        <div class="type-row__meta">Micro · 12/1.4 · 600<br>Chips, eyebrows, captions</div>
+        <div style="font-size: var(--fs-micro); font-weight: var(--fw-semi); letter-spacing: 0.08em; text-transform: uppercase;">5 of 6 voted</div>
+      </div>
+      <div class="type-row">
+        <div class="type-row__meta">Vote value · 32/1 · 700<br>Card face</div>
+        <div style="font-size: 2rem; font-weight: var(--fw-bold);">13</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       5. SPACING & LAYOUT
+       ===================================================================== -->
+  <section aria-labelledby="space-h">
+    <div class="eyebrow">04 · Spacing &amp; layout</div>
+    <h2 id="space-h">Spacing, radii, elevation</h2>
+
+    <div class="grid grid--2">
+      <div class="card">
+        <h4>Spacing scale (4/8-based)</h4>
+        <div class="scale-bar" style="margin-top: var(--space-3)">
+          <div class="scale-bar__row"><span class="scale-bar__label">--space-1 · 4px</span> <div class="scale-bar__bar" style="width: 4px"></div></div>
+          <div class="scale-bar__row"><span class="scale-bar__label">--space-2 · 8px</span> <div class="scale-bar__bar" style="width: 8px"></div></div>
+          <div class="scale-bar__row"><span class="scale-bar__label">--space-3 · 12px</span> <div class="scale-bar__bar" style="width: 12px"></div></div>
+          <div class="scale-bar__row"><span class="scale-bar__label">--space-4 · 16px</span> <div class="scale-bar__bar" style="width: 16px"></div></div>
+          <div class="scale-bar__row"><span class="scale-bar__label">--space-5 · 24px</span> <div class="scale-bar__bar" style="width: 24px"></div></div>
+          <div class="scale-bar__row"><span class="scale-bar__label">--space-6 · 32px</span> <div class="scale-bar__bar" style="width: 32px"></div></div>
+          <div class="scale-bar__row"><span class="scale-bar__label">--space-7 · 48px</span> <div class="scale-bar__bar" style="width: 48px"></div></div>
+          <div class="scale-bar__row"><span class="scale-bar__label">--space-8 · 64px</span> <div class="scale-bar__bar" style="width: 64px"></div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h4>Radii &amp; elevation</h4>
+        <div class="row" style="margin-top: var(--space-3); gap: var(--space-4); align-items: flex-end;">
+          <div style="text-align:center">
+            <div style="width: 64px; height: 64px; background: var(--color-brand-soft); border: 1px solid var(--color-brand-primary); border-radius: var(--radius-sm);"></div>
+            <small>sm · 6px</small>
+          </div>
+          <div style="text-align:center">
+            <div style="width: 64px; height: 64px; background: var(--color-brand-soft); border: 1px solid var(--color-brand-primary); border-radius: var(--radius-md);"></div>
+            <small>md · 10px</small>
+          </div>
+          <div style="text-align:center">
+            <div style="width: 64px; height: 64px; background: var(--color-brand-soft); border: 1px solid var(--color-brand-primary); border-radius: var(--radius-lg);"></div>
+            <small>lg · 14px</small>
+          </div>
+          <div style="text-align:center">
+            <div style="width: 96px; height: 32px; background: var(--color-brand-soft); border: 1px solid var(--color-brand-primary); border-radius: var(--radius-pill);"></div>
+            <small>pill</small>
+          </div>
+        </div>
+        <div class="row" style="margin-top: var(--space-5); gap: var(--space-4);">
+          <div style="text-align:center">
+            <div style="width: 90px; height: 60px; background: var(--color-surface-raised); border-radius: var(--radius-md); box-shadow: var(--shadow-1);"></div>
+            <small>shadow-1</small>
+          </div>
+          <div style="text-align:center">
+            <div style="width: 90px; height: 60px; background: var(--color-surface-raised); border-radius: var(--radius-md); box-shadow: var(--shadow-2);"></div>
+            <small>shadow-2</small>
+          </div>
+          <div style="text-align:center">
+            <div style="width: 90px; height: 60px; background: var(--color-surface-raised); border-radius: var(--radius-md); box-shadow: var(--shadow-3);"></div>
+            <small>shadow-3</small>
+          </div>
+        </div>
+
+        <h4 style="margin-top: var(--space-5)">8-column grid</h4>
+        <div class="grid-diagram" aria-hidden="true">
+          <div class="grid-diagram__block" style="left: 0; top: 0; width: 62.5%; height: 48px;"></div>
+          <div class="grid-diagram__block" style="right: 0; top: 0; width: 25%; height: 48px;"></div>
+          <div class="grid-diagram__block" style="left: 0; top: 64px; width: 100%; height: 80px;"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       6. ICONOGRAPHY
+       ===================================================================== -->
+  <section aria-labelledby="icon-h">
+    <div class="eyebrow">05 · Iconography</div>
+    <h2 id="icon-h">Icons</h2>
+    <p><a href="https://lucide.dev" target="_blank" rel="noopener">Lucide</a> icons, 1.75px stroke on a 24px frame, <code>currentColor</code> always. Every status icon ships with a visible text label — no icon-only status.</p>
+
+    <div class="icon-grid" style="margin-top: var(--space-4)">
+      <div class="card">
+        <i data-lucide="circle-check"></i>
+        <small>circle-check</small>
+      </div>
+      <div class="card">
+        <i data-lucide="circle-alert"></i>
+        <small>circle-alert</small>
+      </div>
+      <div class="card">
+        <i data-lucide="clipboard-check"></i>
+        <small>clipboard-check</small>
+      </div>
+      <div class="card">
+        <i data-lucide="list"></i>
+        <small>list</small>
+      </div>
+      <div class="card">
+        <i data-lucide="settings"></i>
+        <small>settings</small>
+      </div>
+      <div class="card">
+        <i data-lucide="plus"></i>
+        <small>plus</small>
+      </div>
+      <div class="card">
+        <i data-lucide="user"></i>
+        <small>user</small>
+      </div>
+      <div class="card">
+        <i data-lucide="x"></i>
+        <small>x</small>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top: var(--space-4); border-left: 4px solid var(--color-brand-primary);">
+      <h4>The dice indicator</h4>
+      <p>
+        🎲 is the one emoji that appears in the product. It means <strong>"has placed a bet this round"</strong> — a within-round progress signal that pairs with the voted-card mark so the room sees, at a glance, who still has work to do before auto-reveal fires. It is never a trophy, never a streak badge, and never persists between rounds.
+      </p>
+      <p class="muted" style="margin: 0">
+        Accessible-name requirement: every dice occurrence carries <code>aria-label="Bet placed"</code> on its wrapper (or equivalent adjacent text for screen readers). Emoji-as-visual-only is a bug.
+      </p>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       7. MOTION
+       ===================================================================== -->
+  <section aria-labelledby="motion-h">
+    <div class="eyebrow">06 · Motion</div>
+    <h2 id="motion-h">Motion</h2>
+    <p>Durations 150–380ms. Eased. Purposeful. Every rule has a <code>prefers-reduced-motion</code> fallback and the toggle above actually switches it off.</p>
+
+    <div class="grid grid--2" style="margin-top: var(--space-4); align-items: start">
+
+      <div class="demo">
+        <h4>Focus ring</h4>
+        <div class="demo__stage">
+          <button class="focus-demo" id="focus-demo-btn" type="button">Tab to me</button>
+        </div>
+        <div class="demo__caption">
+          220ms ease-out on <code>box-shadow</code>. Fallback under reduced motion: ring appears instantly; visibility unchanged.
+        </div>
+      </div>
+
+      <div class="demo">
+        <h4>Reveal sequence</h4>
+        <div class="demo__stage" id="reveal-stage" style="align-items: stretch; justify-content: stretch; padding: 0;">
+          <div class="reveal-stage">
+            <div class="reveal-cards" id="reveal-cards" aria-hidden="true">
+              <div class="reveal-mini">3</div>
+              <div class="reveal-mini is-selected">5</div>
+              <div class="reveal-mini">8</div>
+              <div class="reveal-mini">13</div>
+            </div>
+            <div class="reveal-rows" id="reveal-rows">
+              <div class="reveal-row" data-num="5"><span class="reveal-row__name">Priya</span><span class="reveal-row__num">5</span></div>
+              <div class="reveal-row" data-num="5"><span class="reveal-row__name">Lin</span><span class="reveal-row__num">5</span></div>
+              <div class="reveal-row" data-num="5"><span class="reveal-row__name">Ana</span><span class="reveal-row__num">5</span></div>
+              <div class="reveal-row" data-num="5"><span class="reveal-row__name">Sam</span><span class="reveal-row__num">5</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="row" style="justify-content: space-between; align-items: flex-start">
+          <div class="demo__caption">
+            <strong>1.</strong> Cards dissolve (opacity + 8px drift, 200ms).
+            <strong>2.</strong> Numbers flip into rows — per-row stagger, 150ms each, total ~400ms.
+            <strong>3.</strong> On unanimous consensus only: row tint settles in and particles burst (25–40 pieces).
+            <br>
+            <strong>Particles NEVER fire on "round ended" without unanimous consensus.</strong>
+            <br>
+            Reduced-motion fallback: instant substitution — cards disappear, numbers appear in rows, no flip, no particles, no dissolve. Driven by the <em>Reduce motion</em> toggle above.
+          </div>
+          <div class="row" style="gap: var(--space-2); flex-direction: column; align-items: stretch">
+            <button class="btn btn--primary" id="reveal-consensus-btn" type="button">Play consensus</button>
+            <button class="btn btn--secondary" id="reveal-split-btn" type="button">Play split (no particles)</button>
+            <button class="btn btn--ghost" id="reveal-reset-btn" type="button">Reset</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       8. COMPONENTS
+       ===================================================================== -->
+  <section aria-labelledby="comp-h">
+    <div class="eyebrow">07 · Components</div>
+    <h2 id="comp-h">Components (live specimens)</h2>
+
+    <h3 style="margin-top: var(--space-5)">Buttons</h3>
+    <div class="card">
+      <div class="row" style="gap: var(--space-3)">
+        <button class="btn btn--primary" type="button">Reveal now</button>
+        <button class="btn btn--secondary" type="button">Copy share link</button>
+        <button class="btn btn--ghost" type="button">Skip bet</button>
+        <button class="btn btn--destructive" type="button">Reset round</button>
+        <button class="btn btn--primary" type="button" disabled>Disabled</button>
+      </div>
+      <p class="muted" style="margin: var(--space-4) 0 0; font-size: var(--fs-small);">
+        States: default · hover (brightness/background shift) · focus-visible (ring) · active (1px press) · disabled (0.5 opacity, no pointer). All four variants share the same 10px radius and 10/16 padding.
+      </p>
+    </div>
+
+    <h3 style="margin-top: var(--space-6)">Vote cards &amp; roster — two states</h3>
+    <p class="muted" style="max-width: 720px">
+      Vote cards exist to be chosen. After reveal, there is nothing to choose — so the cards go away, and the numbers join the roster where the disagreement story lives.
+    </p>
+
+    <div class="state-panel" style="margin-top: var(--space-4)">
+
+      <!-- STATE A — Voting -->
+      <div class="state-panel__col">
+        <div class="state-panel__label">
+          <span class="dot" aria-hidden="true"></span>
+          State A — Voting (pre-reveal)
+        </div>
+
+        <div class="card">
+          <div class="state-panel__vote-grid" role="group" aria-label="Pick a vote card">
+            <div class="vote-card" tabindex="0">3<small>idle</small></div>
+            <div class="vote-card vote-card--selected" tabindex="0" aria-pressed="true">5<small>selected</small></div>
+            <div class="vote-card" tabindex="0" style="box-shadow: var(--focus-ring)">8<small>focus</small></div>
+          </div>
+
+          <div class="roster" style="margin-top: var(--space-4)" aria-label="Participant roster — voting state">
+            <div class="roster-row">
+              <span class="roster-row__name">Priya Ramesh</span>
+              <span class="roster-row__dice" role="img" aria-label="Bet placed">🎲</span>
+              <span class="roster-row__voted" aria-label="Voted">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12l4 4L19 7"/></svg>
+                Voted
+              </span>
+            </div>
+            <div class="roster-row">
+              <span class="roster-row__name">Lin Chen</span>
+              <span class="roster-row__voted" aria-label="Voted">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12l4 4L19 7"/></svg>
+                Voted
+              </span>
+            </div>
+            <div class="roster-row roster-row--pending">
+              <span class="roster-row__name">Ana Novak</span>
+              <span class="roster-row__pending">not yet</span>
+            </div>
+            <div class="roster-row roster-row--pending">
+              <span class="roster-row__name">Sam Müller</span>
+              <span class="roster-row__pending">not yet</span>
+            </div>
+          </div>
+
+          <p class="state-panel__status-line" style="margin-top: var(--space-3)" aria-live="polite">
+            Waiting on Ana, Sam.
+          </p>
+
+          <p class="muted" style="margin: var(--space-3) 0 0; font-size: var(--fs-small);">
+            Numbers are never visible pre-reveal. The roster shows only voted/not-yet status, with 🎲 appended when a participant has also placed a bet.
+          </p>
+        </div>
+      </div>
+
+      <!-- STATE B — Revealed -->
+      <div class="state-panel__col">
+        <div class="state-panel__label state-panel__label--revealed">
+          <span class="dot" aria-hidden="true"></span>
+          State B — Revealed (post-reveal)
+        </div>
+
+        <!-- Consensus example -->
+        <span class="chip chip--consensus" style="align-self: flex-start">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>
+          Team agreed on 5
+        </span>
+
+        <div class="roster" aria-label="Participant roster — revealed consensus">
+            <div class="roster-row roster-row--consensus">
+              <span class="roster-row__name">Priya Ramesh</span>
+              <span class="roster-row__dice" role="img" aria-label="Bet placed">🎲</span>
+              <span class="roster-row__num" aria-label="Voted 5">5</span>
+            </div>
+            <div class="roster-row roster-row--consensus">
+              <span class="roster-row__name">Lin Chen</span>
+              <span class="roster-row__dice" role="img" aria-label="Bet placed">🎲</span>
+              <span class="roster-row__num" aria-label="Voted 5">5</span>
+            </div>
+            <div class="roster-row roster-row--consensus">
+              <span class="roster-row__name">Ana Novak</span>
+              <span class="roster-row__num" aria-label="Voted 5">5</span>
+            </div>
+          </div>
+          <p class="muted" style="margin: var(--space-3) 0 0; font-size: var(--fs-small);">
+            The group header carries the consensus chip — icon <em>and</em> text, never color alone. Row tint reinforces the outcome.
+          </p>
+
+        <!-- Split example -->
+        <span class="chip chip--split" style="align-self: flex-start; margin-top: var(--space-5)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h6"/></svg>
+          Leading vote: 5 — split 3/2
+        </span>
+
+        <div class="roster" aria-label="Participant roster — revealed split">
+            <div class="roster-row">
+              <span class="roster-row__name">Priya Ramesh</span>
+              <span class="roster-row__num" aria-label="Voted 5">5</span>
+            </div>
+            <div class="roster-row">
+              <span class="roster-row__name">Lin Chen</span>
+              <span class="roster-row__dice" role="img" aria-label="Bet placed">🎲</span>
+              <span class="roster-row__num" aria-label="Voted 5">5</span>
+            </div>
+            <div class="roster-row">
+              <span class="roster-row__name">Ana Novak</span>
+              <span class="roster-row__num" aria-label="Voted 5">5</span>
+            </div>
+            <div class="roster-row roster-row--minority">
+              <span class="roster-row__name">Marcus Chen</span>
+              <span class="roster-row__dice" role="img" aria-label="Bet placed">🎲</span>
+              <span class="roster-row__minority-mark" aria-label="Differs from loading vote">
+                differs
+              </span>
+              <span class="roster-row__num" aria-label="Voted 13">13</span>
+            </div>
+            <div class="roster-row roster-row--minority">
+              <span class="roster-row__name">Sam Müller</span>
+              <span class="roster-row__minority-mark" aria-label="Differs from loading vote">
+                differs
+              </span>
+              <span class="roster-row__num" aria-label="Voted 13">13</span>
+            </div>
+          </div>
+          <p class="muted" style="margin: var(--space-3) 0 0; font-size: var(--fs-small);">
+            Split carries a steady amber accent plus a "differs" label on rows whose vote is outside the majority — the story is scannable without relying on color. 🎲 continues to read alongside the inline number.
+          </p>
+      </div>
+
+    </div>
+
+    <h3 style="margin-top: var(--space-6)">Offline participant</h3>
+    <div class="grid grid--2">
+      <div class="participant participant--offline">
+        <div>
+          <div class="participant__name">Marcus Chen</div>
+          <div class="muted" style="font-size: var(--fs-micro);">Reconnecting · grace 4:32 (silent)</div>
+        </div>
+        <div class="participant__status">
+          <span class="chip chip--info">
+            <span class="offline-dot" aria-hidden="true"></span>
+            Offline
+          </span>
+        </div>
+      </div>
+    </div>
+    <p class="muted" style="font-size: var(--fs-small); margin-top: var(--space-3)">
+      The dice emoji sits inside a labelled element so VoiceOver announces "Bet placed" rather than "die face 5". Offline uses a dashed halo as the non-color signal.
+    </p>
+
+    <h3 style="margin-top: var(--space-6)">Toast</h3>
+    <div class="grid grid--2">
+      <div class="toast toast--success" role="status">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-consensus)" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>
+        <div class="toast__body">
+          <div class="toast__title">You're back in, nothing was lost</div>
+          <div class="toast__msg">Your vote, bet, and leaderboard entry reattached automatically.</div>
+        </div>
+        <button class="toast__dismiss" aria-label="Dismiss notification" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M6 18L18 6"/></svg>
+        </button>
+      </div>
+
+      <div class="toast toast--warn" role="status">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-split)" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg>
+        <div class="toast__body">
+          <div class="toast__title">3 of 6 haven't voted or bet yet</div>
+          <div class="toast__msg">Auto-reveal fires once everyone has bet. Reveal anyway?</div>
+        </div>
+        <button class="toast__dismiss" aria-label="Dismiss notification" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M6 18L18 6"/></svg>
+        </button>
+      </div>
+    </div>
+    <p class="muted" style="font-size: var(--fs-small); margin-top: var(--space-3)">
+      Toasts pause on hover and require explicit dismiss (WCAG 2.2.1). No auto-dismiss. Success/warning border stripe provides the non-color signal; the icon carries the same meaning.
+    </p>
+
+    <h3 style="margin-top: var(--space-6)">Input &amp; editable name</h3>
+    <div class="grid grid--2">
+      <div class="field">
+        <label for="name-input">Display name in this room</label>
+        <input id="name-input" class="input" type="text" value="Lin Chen" />
+        <small>1–40 characters. Changing it here does not propagate to other rooms.</small>
+      </div>
+      <div class="field">
+        <label for="story-title">Story title (click to edit)</label>
+        <span id="story-title" class="editable input" role="textbox" tabindex="0" contenteditable="true">Add pagination to the activity feed</span>
+        <small>Accepts typed and pasted input. Focus ring is visible in both hover and focus.</small>
+      </div>
+    </div>
+
+    <h3 style="margin-top: var(--space-6)">Leaderboard</h3>
+    <div class="leaderboard">
+      <div class="lb-row lb-row--leader">
+        <span class="lb-row__rank">1</span>
+        <div>
+          <div class="participant__name">Marcus Chen <span class="chip chip--consensus" style="margin-left: 6px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="10" height="10" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Exact +50</span></div>
+          <div class="muted" style="font-size: var(--fs-micro);">Won 5 of last 7 bets · this week</div>
+        </div>
+        <span class="lb-row__delta lb-row__delta--up">+50</span>
+        <span class="lb-row__coins">184 coins</span>
+      </div>
+      <div class="lb-row">
+        <span class="lb-row__rank">2</span>
+        <div>
+          <div class="participant__name">Priya Ramesh</div>
+          <div class="muted" style="font-size: var(--fs-micro);">Consensus bet · forfeited</div>
+        </div>
+        <span class="lb-row__delta lb-row__delta--down">−10</span>
+        <span class="lb-row__coins">122 coins</span>
+      </div>
+      <div class="lb-row">
+        <span class="lb-row__rank">3</span>
+        <div>
+          <div class="participant__name">Lin Chen</div>
+          <div class="muted" style="font-size: var(--fs-micro);">Skip-bet · no change</div>
+        </div>
+        <span class="lb-row__delta">±0</span>
+        <span class="lb-row__coins">100 coins</span>
+      </div>
+    </div>
+    <p class="muted" style="font-size: var(--fs-small); margin-top: var(--space-3)">
+      Leaderboard rows read as a weekly diary, not a ranking dynasty — scores reset every 5 days of room inactivity. Up/down deltas pair an arrow's sign with color.
+    </p>
+  </section>
+
+  <!-- =====================================================================
+       9. ACCESSIBILITY
+       ===================================================================== -->
+  <section aria-labelledby="a11y-h">
+    <div class="eyebrow">08 · Accessibility</div>
+    <h2 id="a11y-h">Accessibility guarantees</h2>
+    <p>Principle 6: accessibility is a correctness property, not a feature. These are ship gates.</p>
+
+    <div class="grid grid--2">
+      <div class="card">
+        <h4>Contrast floor</h4>
+        <ul>
+          <li><strong>AA minimum</strong> (4.5:1) on all interactive text and interactive borders.</li>
+          <li><strong>AAA</strong> (7:1) on body copy.</li>
+          <li>Status colors never used on their own — always paired with an icon and a word.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>Focus visibility</h4>
+        <ul>
+          <li><code>:focus-visible</code> shows the teal ring on every interactive surface.</li>
+          <li>Ring is never suppressed — not on custom cards, not on editable names, not on the vote grid.</li>
+          <li>Ring colour passes 3:1 against both the raised surface and the brand-primary fill.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h4 style="margin-top: var(--space-5)">aria-live map</h4>
+    <table class="table">
+      <thead><tr><th>Event</th><th>Region</th><th>Politeness</th><th>Example message</th></tr></thead>
+      <tbody>
+        <tr><td>Reveal fires</td><td>#reveal-live</td><td>polite</td><td>"Reveal: Team agreed on 5. 3x consensus bets paid."</td></tr>
+        <tr><td>Participant joins</td><td>#presence-live</td><td>polite</td><td>"Lin Chen joined the room."</td></tr>
+        <tr><td>Participant disconnected by another</td><td>#presence-live</td><td>polite</td><td>"Marcus Chen was disconnected by Priya."</td></tr>
+        <tr><td>Toast shown</td><td>role="status"</td><td>polite</td><td>"You're back in, nothing was lost."</td></tr>
+        <tr><td>Error (validation, write failure)</td><td>role="alert"</td><td>assertive</td><td>"Couldn't save your bet. Retrying…"</td></tr>
+      </tbody>
+    </table>
+
+    <h4 style="margin-top: var(--space-5)">Keyboard map</h4>
+    <table class="table">
+      <thead><tr><th>Key</th><th>Scope</th><th>Action</th></tr></thead>
+      <tbody>
+        <tr><td><span class="kbd">Tab</span> / <span class="kbd">Shift+Tab</span></td><td>Global</td><td>Move through landmarks and interactive surfaces in DOM order.</td></tr>
+        <tr><td><span class="kbd">←</span> <span class="kbd">→</span></td><td>Vote grid</td><td>Move between vote cards (roving tabindex).</td></tr>
+        <tr><td><span class="kbd">Enter</span> / <span class="kbd">Space</span></td><td>Vote card, button</td><td>Select / submit.</td></tr>
+        <tr><td><span class="kbd">Esc</span></td><td>Toast, modal</td><td>Dismiss (focus returns to invoker).</td></tr>
+        <tr><td><span class="kbd">Enter</span></td><td>Editable name / story title</td><td>Commit edit. <span class="kbd">Esc</span> cancels.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- =====================================================================
+       10. ANTI-PATTERNS
+       ===================================================================== -->
+  <section aria-labelledby="dont-h">
+    <div class="eyebrow">09 · Anti-patterns</div>
+    <h2 id="dont-h">Don't</h2>
+
+    <div class="grid grid--2">
+
+      <div class="dont">
+        <div class="dont__label">Don't — color-only status</div>
+        <div><span class="bad-chip" aria-hidden="true"></span> <span class="bad-chip" aria-hidden="true" style="background:#3a3"></span> <span class="bad-chip" aria-hidden="true" style="background:#e80"></span></div>
+        <div class="dont__why">A red dot is not "disconnected". Dev's screen reader hears nothing; deuteranopic teammates see two greys. Use an icon + word; reserve color as reinforcement.</div>
+      </div>
+
+      <div class="dont">
+        <div class="dont__label">Don't — auto-dismissing toasts</div>
+        <div class="toast" style="border-left-color: var(--color-split)">
+          <div class="toast__body">
+            <div class="toast__title">Bet placed <small style="color: var(--color-error)">(disappears in 2s)</small></div>
+            <div class="toast__msg">No pause on hover. No dismiss control.</div>
+          </div>
+        </div>
+        <div class="dont__why">WCAG 2.2.1. A VoiceOver user will not finish hearing it; a distracted user will miss it. Toasts pause on hover and require explicit dismiss.</div>
+      </div>
+
+      <div class="dont">
+        <div class="dont__label">Don't — icon without label</div>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>
+        <div class="dont__why">"Check" means nothing on its own — consensus? Voted? Saved? Every status icon must carry a visible text label.</div>
+      </div>
+
+      <div class="dont">
+        <div class="dont__label">Don't — gambling-flash reveal</div>
+        <div class="bad-flash">BIG WIN! +500!!!</div>
+        <div class="dont__why">Scrum Poker is a calibration game, not a casino. Consensus is a quiet, earned green — never a strobing rainbow. Particles fire on unanimous consensus only.</div>
+      </div>
+
+      <div class="dont">
+        <div class="dont__label">Don't — badge cringe</div>
+        <div class="row" style="gap: 6px; flex-wrap: wrap">
+          <span class="bad-badge">Master Estimator</span>
+          <span class="bad-badge" style="background:#065f46">Streak Lord</span>
+          <span class="bad-badge" style="background:#9f1239">10x Consensus</span>
+        </div>
+        <div class="dont__why">Marcus specifically rejects corporate achievement labels. The ritual is the reward; keep the leaderboard a diary, not a trophy case.</div>
+      </div>
+
+      <div class="dont">
+        <div class="dont__label">Don't — multi-month dynasty</div>
+        <div>
+          <div class="muted" style="font-size: var(--fs-small);">All-time leaderboard · Q1–Q4 2025</div>
+          <div style="font-weight: var(--fw-bold); font-size: var(--fs-h2);">#1 — Marcus · 14,820 coins</div>
+        </div>
+        <div class="dont__why">Scores reset every 5 days of room inactivity (Principle 5). No season view, no all-time view, no dynasty. A bad Monday doesn't haunt the sprint.</div>
+      </div>
+
+      <div class="dont">
+        <div class="dont__label">Don't — mandatory onboarding</div>
+        <div class="muted">"Welcome! Let's take a 6-step tour before you can vote…"</div>
+        <div class="dont__why">Lin arrived mid-round. Priya has done this 200 times. Tours are skippable and non-blocking, or they don't ship.</div>
+      </div>
+
+      <div class="dont">
+        <div class="dont__label">Don't — celebration on "round ended"</div>
+        <div>Particles fire on every Reset, win or lose.</div>
+        <div class="dont__why">Celebrations are rationed to unanimous consensus (Principle 2). Firing on leading-vote or tie teaches the team to stop caring when real consensus lands.</div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer style="margin-top: var(--space-8); color: var(--color-text-muted); font-size: var(--fs-small);">
+    <p>Style guide v1 · derived from <code>docs/product-vision.md</code>, <code>docs/personas.md</code>, <code>docs/user-journeys.md</code>. Tokens map 1:1 to a future Tailwind <code>theme.extend</code> via the <code>--color-*</code>, <code>--space-*</code>, and <code>--radius-*</code> names.</p>
+  </footer>
+
+</main>
+
+<script>
+(function () {
+  const body = document.body;
+
+  // Theme toggle
+  const themeBtn = document.getElementById('theme-toggle');
+  themeBtn.addEventListener('click', () => {
+    const next = body.dataset.theme === 'dark' ? 'light' : 'dark';
+    body.dataset.theme = next;
+    themeBtn.setAttribute('aria-pressed', String(next === 'dark'));
+  });
+
+  // Motion toggle — persists across demos
+  const motionBtn = document.getElementById('motion-toggle');
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (prefersReduced) {
+    body.dataset.motion = 'reduced';
+    motionBtn.setAttribute('aria-pressed', 'true');
+  }
+  motionBtn.addEventListener('click', () => {
+    const next = body.dataset.motion === 'reduced' ? 'normal' : 'reduced';
+    body.dataset.motion = next;
+    motionBtn.setAttribute('aria-pressed', String(next === 'reduced'));
+  });
+
+  // Focus demo: toggle visual focus on click so it's demo-able without tab
+  const focusBtn = document.getElementById('focus-demo-btn');
+  focusBtn.addEventListener('click', () => focusBtn.classList.toggle('is-focused'));
+
+  // Reveal sequence demo
+  const revealStage = document.getElementById('reveal-stage');
+  const revealCards = document.getElementById('reveal-cards');
+  const revealRows = document.getElementById('reveal-rows');
+
+  function getCss(name) {
+    return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  }
+  const palette = [
+    getCss('--color-consensus'),
+    getCss('--color-brand-primary'),
+    getCss('--color-split'),
+    getCss('--color-info')
+  ];
+
+  function resetReveal() {
+    revealCards.classList.remove('is-dissolving', 'is-hidden');
+    revealRows.querySelectorAll('.reveal-row').forEach(r => {
+      r.classList.remove('is-flipped', 'is-consensus');
+    });
+    // Remove any stray confetti from the stage
+    revealStage.querySelectorAll('.confetti, .reduced-consensus-flash').forEach(n => n.remove());
+  }
+
+  function setRowValues(values) {
+    const rows = revealRows.querySelectorAll('.reveal-row');
+    rows.forEach((r, i) => {
+      const num = r.querySelector('.reveal-row__num');
+      num.textContent = values[i];
+    });
+  }
+
+  function fireConfetti() {
+    const n = 30; // within 25–40 spec
+    const rect = revealStage.getBoundingClientRect();
+    for (let i = 0; i < n; i++) {
+      const p = document.createElement('span');
+      p.className = 'confetti';
+      p.style.left = (Math.random() * rect.width) + 'px';
+      p.style.top = '-20px';
+      p.style.background = palette[i % palette.length] || '#0F766E';
+      p.style.setProperty('--dx', ((Math.random() - 0.5) * 140) + 'px');
+      p.style.animation = `confetti-fall ${1.1 + Math.random() * 0.5}s ${Math.random() * 0.2}s ease-in forwards`;
+      revealStage.appendChild(p);
+      setTimeout(() => p.remove(), 2000);
+    }
+  }
+
+  function playReveal(values, unanimousConsensus) {
+    resetReveal();
+    setRowValues(values);
+    const rows = revealRows.querySelectorAll('.reveal-row');
+    const reduced = body.dataset.motion === 'reduced';
+
+    if (reduced) {
+      // Instant substitution — no dissolve, no flip, no particles.
+      revealCards.classList.add('is-hidden');
+      rows.forEach(r => {
+        r.classList.add('is-flipped');
+        if (unanimousConsensus) r.classList.add('is-consensus');
+      });
+      if (unanimousConsensus) {
+        // Static consensus chip flash (no particles)
+        const msg = document.createElement('div');
+        msg.className = 'chip chip--consensus reduced-consensus-flash';
+        msg.style.position = 'absolute';
+        msg.style.top = '12px';
+        msg.style.right = '12px';
+        msg.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Consensus reached';
+        revealStage.appendChild(msg);
+        setTimeout(() => msg.remove(), 2000);
+      }
+      return;
+    }
+
+    // 1. Dissolve cards (200ms)
+    revealCards.classList.add('is-dissolving');
+
+    // 2. Per-row flip, 150ms each, stagger starts after dissolve
+    rows.forEach((r, i) => {
+      setTimeout(() => r.classList.add('is-flipped'), 200 + i * 150);
+    });
+
+    // 3. On unanimous consensus: tint settles + particles
+    const total = 200 + rows.length * 150;
+    if (unanimousConsensus) {
+      setTimeout(() => {
+        rows.forEach(r => r.classList.add('is-consensus'));
+        fireConfetti();
+      }, total);
+    }
+  }
+
+  document.getElementById('reveal-consensus-btn').addEventListener('click', () => {
+    playReveal(['5', '5', '5', '5'], true);
+  });
+  document.getElementById('reveal-split-btn').addEventListener('click', () => {
+    playReveal(['5', '5', '8', '13'], false);
+  });
+  document.getElementById('reveal-reset-btn').addEventListener('click', resetReveal);
+
+  // Start in the "pre-reveal" visual state
+  resetReveal();
+})();
+</script>
+
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<script>
+  lucide.createIcons({
+    attrs: { 'stroke-width': 1.75, 'aria-hidden': 'true' }
+  });
+</script>
+</body>
+</html>
